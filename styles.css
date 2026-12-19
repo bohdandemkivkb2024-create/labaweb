@@ -1,0 +1,360 @@
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: Arial, sans-serif;
+  line-height: 1.5;
+  background-color: #f5f5f5;
+  color: #222222;
+}
+
+h2 {
+  font-size: 1.2rem;
+  color: #2b4c7e;
+  margin-bottom: 10px;
+  padding-bottom: 5px;
+  border-bottom: 1px solid #cccccc;
+}
+
+ul {
+  padding-left: 20px;
+}
+
+li {
+  margin-bottom: 6px;
+}
+
+footer {
+  text-align: center;
+  padding: 15px;
+  margin-top: 20px;
+  border-top: 1px solid #cccccc;
+  color: #555555;
+  background-color: #eaeaea;
+}
+
+#resume-header {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 5px;
+  padding: 25px 15px;
+  background-color: #e6ecf5;
+  border-bottom: 2px solid #2b4c7e;
+}
+
+.subtitle {
+  color: #444444;
+  font-size: 1rem;
+}
+
+.resume-grid {
+  max-width: 850px;
+  margin: 20px auto;
+  padding: 0 15px;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 15px;
+}
+
+.card {
+  background-color: #ffffff;
+  padding: 16px;
+  border: 1px solid #cccccc;
+}
+
+.full-width {
+  grid-column: 1 / -1;
+}
+
+.skills-list {
+  list-style: none;
+  padding-left: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.skills-list li {
+  margin-bottom: 0;
+  padding: 4px 10px;
+  background-color: #f0f0f0;
+  border: 1px solid #bbbbbb;
+  font-size: 0.9rem;
+}
+
+a[href^="mailto:"] {
+  color: #2b4c7e;
+  text-decoration: none;
+  border-bottom: 1px solid #2b4c7e;
+}
+
+a[href^="mailto:"]:hover,
+a[href^="mailto:"]:focus {
+  color: #162b4d;
+  outline: 1px solid #2b4c7e;
+}
+
+.card:hover {
+  border-color: #2b4c7e;
+}
+
+@media (max-width: 768px) {
+  .resume-grid {
+    grid-template-columns: 1fr;
+    margin: 12px auto;
+  }
+
+  #resume-header {
+    padding: 18px 12px;
+  }
+
+  .card {
+    padding: 14px;
+  }
+}
+
+#comments-section {
+  grid-column: 1 / -1;
+}
+
+.comment-card {
+  border: 1px solid #d1d5db;
+  background-color: #f9fafb;
+  padding: 10px 12px;
+  margin-bottom: 10px;
+}
+
+.comment-card:last-child {
+  margin-bottom: 0;
+}
+
+.comment-author {
+  font-weight: bold;
+  margin-bottom: 4px;
+}
+
+.comment-email {
+  font-size: 0.85rem;
+  color: #555;
+  margin-bottom: 6px;
+}
+
+.modal-overlay {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background-color: rgba(0, 0, 0, 0.5);
+  justify-content: center;
+  align-items: center;
+  padding: 16px;
+  z-index: 1000;
+}
+
+.modal-overlay.is-open {
+  display: flex;
+}
+
+.modal-window {
+  position: relative;
+  width: 100%;
+  max-width: 420px;
+  background-color: #ffffff;
+  border: 2px solid #2b4c7e;
+  padding: 20px;
+}
+
+.modal-window h2 {
+  color: #2b4c7e;
+  margin-bottom: 12px;
+  padding-bottom: 6px;
+  border-bottom: 1px solid #cccccc;
+}
+
+.modal-close {
+  position: absolute;
+  top: 10px;
+  right: 12px;
+  background: none;
+  border: none;
+  font-size: 1.5rem;
+  line-height: 1;
+  color: #555555;
+  cursor: pointer;
+}
+
+.modal-close:hover {
+  color: #2b4c7e;
+}
+
+.contact-form {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.contact-form label {
+  font-weight: bold;
+  font-size: 0.9rem;
+}
+
+.contact-form input,
+.contact-form textarea {
+  width: 100%;
+  padding: 8px;
+  border: 1px solid #bbbbbb;
+  font-family: inherit;
+  font-size: 0.95rem;
+}
+
+.contact-form input:focus,
+.contact-form textarea:focus {
+  outline: 2px solid #2b4c7e;
+  border-color: #2b4c7e;
+}
+
+.submit-btn {
+  margin-top: 8px;
+  padding: 10px;
+  background-color: #2b4c7e;
+  color: #ffffff;
+  border: none;
+  font-size: 1rem;
+  cursor: pointer;
+}
+
+.submit-btn:hover {
+  background-color: #162b4d;
+}
+
+body,
+#resume-header,
+.card,
+footer,
+.comment-card,
+.modal-window {
+  transition: background-color 0.25s ease, color 0.25s ease, border-color 0.25s ease;
+}
+
+.theme-toggle-btn {
+  margin-top: 8px;
+  padding: 6px 14px;
+  background-color: #2b4c7e;
+  color: #ffffff;
+  border: 1px solid #2b4c7e;
+  font-family: inherit;
+  font-size: 0.9rem;
+  cursor: pointer;
+}
+
+.theme-toggle-btn:hover {
+  background-color: #162b4d;
+  border-color: #162b4d;
+}
+
+body.dark-theme {
+  background-color: #121826;
+  color: #e5e7eb;
+}
+
+body.dark-theme #resume-header {
+  background-color: #1b2436;
+  border-bottom-color: #60a5fa;
+}
+
+body.dark-theme .subtitle {
+  color: #cbd5e1;
+}
+
+body.dark-theme h2 {
+  color: #93c5fd;
+  border-bottom-color: #334155;
+}
+
+body.dark-theme .card {
+  background-color: #1e293b;
+  border-color: #334155;
+}
+
+body.dark-theme .card:hover {
+  border-color: #60a5fa;
+}
+
+body.dark-theme .skills-list li {
+  background-color: #0f172a;
+  border-color: #475569;
+  color: #e5e7eb;
+}
+
+body.dark-theme a[href^="mailto:"] {
+  color: #93c5fd;
+  border-bottom-color: #93c5fd;
+}
+
+body.dark-theme a[href^="mailto:"]:hover,
+body.dark-theme a[href^="mailto:"]:focus {
+  color: #bfdbfe;
+  outline-color: #60a5fa;
+}
+
+body.dark-theme footer {
+  background-color: #1b2436;
+  border-top-color: #334155;
+  color: #cbd5e1;
+}
+
+body.dark-theme .comment-card {
+  background-color: #1e293b;
+  border-color: #334155;
+}
+
+body.dark-theme .comment-email {
+  color: #94a3b8;
+}
+
+body.dark-theme .modal-window {
+  background-color: #1e293b;
+  border-color: #60a5fa;
+  color: #e5e7eb;
+}
+
+body.dark-theme .modal-window h2 {
+  color: #93c5fd;
+  border-bottom-color: #334155;
+}
+
+body.dark-theme .modal-close {
+  color: #cbd5e1;
+}
+
+body.dark-theme .modal-close:hover {
+  color: #93c5fd;
+}
+
+body.dark-theme .contact-form input,
+body.dark-theme .contact-form textarea {
+  background-color: #0f172a;
+  color: #e5e7eb;
+  border-color: #475569;
+}
+
+body.dark-theme .contact-form input:focus,
+body.dark-theme .contact-form textarea:focus {
+  outline-color: #60a5fa;
+  border-color: #60a5fa;
+}
+
+body.dark-theme .submit-btn,
+body.dark-theme .theme-toggle-btn {
+  background-color: #2563eb;
+  border-color: #60a5fa;
+}
+
+body.dark-theme .submit-btn:hover,
+body.dark-theme .theme-toggle-btn:hover {
+  background-color: #1d4ed8;
+}

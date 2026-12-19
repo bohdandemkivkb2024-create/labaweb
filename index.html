@@ -2,63 +2,91 @@
 <html lang="uk">
 <head>
   <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Резюме — Богдан Демків</title>
+
+  <link rel="stylesheet" href="styles.css">
+
+  <style>
+    h1 {
+      letter-spacing: 0.5px;
+    }
+  </style>
 </head>
 <body>
-  <header>
+  <header id="resume-header">
     <h1>Богдан Демків</h1>
-    <p>Студент спеціальності «Кібербезпека»</p>
-    <p>Email: <a href="mailto:bohdan.demkiv.kb.2024@lpnu.ua">bohdan.demkiv.kb.2024@lpnu.ua</a></p>
+    <p class="subtitle">Студент спеціальності «Кібербезпека»</p>
+    <p>
+      Email:
+      <a href="mailto:bohdan.demkiv.kb.2024@lpnu.ua">bohdan.demkiv.kb.2024@lpnu.ua</a>
+    </p>
+    <button type="button" id="theme-toggle" class="theme-toggle-btn">🌙 Нічна тема</button>
   </header>
 
-  <main>
-    <section>
-      <h2>Про себе</h2>
-      <p>
-        Навчаюся у Національному університеті «Львівська політехніка» за напрямом «Кібербезпека».
-        Ще зі шкільних років цікавлюся технологіями та пройшов багато курсів із програмування.
-        Прагну розвиватися у сфері IT, поєднуючи технічні знання з практичними навичками.
-      </p>
-    </section>
-
-    <section>
-      <h2>Освіта</h2>
-      <ul>
-        <li>
-          <strong>Національний університет «Львівська політехніка»</strong> — спеціальність «Кібербезпека» (з 2024 року — дотепер).
-        </li>
-        <li>
-          <strong>Повна загальна середня освіта</strong> (закінчив 11 класів).
-        </li>
-      </ul>
-    </section>
-
-    <section>
+  <main class="resume-grid">
+    <section class="card">
       <h2>Досвід роботи</h2>
       <ul>
-        <li>
-          <strong>Офіціант</strong> — робота з клієнтами, швидке вирішення поточних завдань, вміння працювати в команді та залишатися спокійним у напружених ситуаціях.
-        </li>
-        <li>
-          <strong>Навчальні та дитячі курси з програмування</strong> — створення перших простих програм та ігрових проєктів, знайомство з основами логіки коду.
-        </li>
+        <li><strong>Офіціант</strong> — робота з клієнтами, командна робота та швидке вирішення завдань.</li>
+        <li><strong>Курси з програмування</strong> — створення простих програм та ігрових проєктів.</li>
       </ul>
     </section>
 
-    <section>
-      <h2>Навички</h2>
+    <section class="card">
+      <h2>Освіта</h2>
       <ul>
+        <li><strong>НУ «Львівська політехніка»</strong> — Кібербезпека (2024 — дотепер).</li>
+        <li><strong>Повна загальна середня освіта</strong> (11 класів).</li>
+      </ul>
+    </section>
+
+    <section class="card full-width">
+      <h2>Навички</h2>
+      <ul class="skills-list">
         <li>HTML</li>
         <li>CSS</li>
         <li>Java</li>
         <li>Unity</li>
-        <li>Основи Git</li>
+        <li>Git</li>
       </ul>
+    </section>
+
+    <section id="comments-section">
+      <h2>Відгуки попередніх роботодавців</h2>
+      <div id="comments-container">
+        <p>Завантаження відгуків...</p>
+      </div>
     </section>
   </main>
 
-  <footer>
+  <footer style="font-style: italic;">
     <p>© 2026 Богдан Демків</p>
+    <div id="browser-info"></div>
   </footer>
+
+  <div id="contact-modal" class="modal-overlay" aria-hidden="true">
+    <div class="modal-window">
+      <button type="button" id="close-modal" class="modal-close" aria-label="Закрити">&times;</button>
+      <h2>Зворотний зв'язок</h2>
+      <form action="https://formspree.io/f/mdezlrkj" method="POST" class="contact-form">
+        <label for="contact-name">Ім'я</label>
+        <input type="text" id="contact-name" name="name" required>
+
+        <label for="contact-email">Email</label>
+        <input type="email" id="contact-email" name="email" required>
+
+        <label for="contact-phone">Номер телефону</label>
+        <input type="tel" id="contact-phone" name="phone" required>
+
+        <label for="contact-message">Повідомлення</label>
+        <textarea id="contact-message" name="message" rows="4" required></textarea>
+
+        <button type="submit" class="submit-btn">Надіслати</button>
+      </form>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
 </body>
 </html>
