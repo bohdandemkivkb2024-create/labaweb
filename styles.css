@@ -43,8 +43,8 @@ footer {
   text-align: center;
   gap: 5px;
   padding: 25px 15px;
-  background-color: #e6ecf5;
-  border-bottom: 2px solid #2b4c7e;
+  background-color: #bfdbfe;
+  border-bottom: 4px solid #2563eb;
 }
 
 .subtitle {
@@ -262,8 +262,8 @@ body.dark-theme {
 }
 
 body.dark-theme #resume-header {
-  background-color: #1b2436;
-  border-bottom-color: #60a5fa;
+  background-color: #1e3a8a;
+  border-bottom-color: #38bdf8;
 }
 
 body.dark-theme .subtitle {
